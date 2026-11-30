@@ -1,0 +1,12 @@
+This error occurs because the linker isn't linking the math library (libm.a), which contains the implementation for round(). 
+Including <math.h> in your source code only provides the function declaration, not the actual compiled code.
+
+Here is how you can fix it in Vitis 2021:1. 
+Through Vitis IDE Settings (Recommended)
+Right-click your application project in the Explorer view and select Properties.
+Expand C/C++ Build and click on Settings.
+Under the Tool Settings tab, navigate to the linker configuration:
+For ARM/MicroBlaze GCC: Look for Arm Linker (or MicroBlaze Linker) → Libraries.
+In the Libraries (-l) window pane (the top box), click the Add... button (green + icon).
+Type m and click OK.
+Click Apply and Close, then clean and rebuild your project.
